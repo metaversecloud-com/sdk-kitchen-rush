@@ -38,14 +38,14 @@ export const describeError = (error: any) => {
 };
 
 // Outcomes caused by the player's state rather than by the app:
-// - 401: the visitor's session is no longer valid for this world (they left or
-//   it expired). The API answers "Please enter a valid world URL" or
-//   "Invalid session token".
+// - 401 "Invalid session token": the visitor's session expired.
 // - 404 "No user ID found for this visitor": a guest without an account cannot
 //   hold badges.
+// 401 "Please enter a valid world URL" is NOT here: in prod it comes from
+// requests where urlSlug is the string "undefined", which is a real problem.
 const getRejectionReason = (error: any) => {
   const { status, message } = describeError(error);
-  if (status === 401) return "session no longer valid";
+  if (status === 401 && /invalid session token/i.test(message)) return "session expired";
   if (status === 404 && /no user id found/i.test(message)) return "visitor has no user account";
   return null;
 };
