@@ -1,5 +1,6 @@
 import { Credentials } from "../types";
 import { Ecosystem } from "./topiaInit.js";
+import { describeError } from "./errorHandler.js";
 import { standardizeError } from "./standardizeError.js";
 import { InventoryItemInterface } from "@rtsdk/topia";
 
@@ -62,7 +63,7 @@ export const getCachedInventoryItems = async ({
     return inventoryCache.items;
   } catch (error) {
     if (inventoryCache !== null) {
-      console.warn("Failed to fetch fresh inventory, using stale cache", error);
+      console.warn("Failed to fetch fresh inventory, using stale cache", JSON.stringify(describeError(error)));
       return inventoryCache.items;
     }
 

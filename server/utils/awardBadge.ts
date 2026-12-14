@@ -1,6 +1,7 @@
 import { VisitorInterface } from "@rtsdk/topia";
 import { Credentials } from "../types/index.js";
 import { getCachedInventoryItems } from "./inventoryCache.js";
+import { describeError } from "./errorHandler.js";
 import { standardizeError } from "./standardizeError.js";
 import { getVisitor } from "./getVisitor.js";
 
@@ -90,7 +91,7 @@ export const grantBadges = async ({
       try {
         await visitor.grantInventoryItem(badge, 1);
       } catch (error) {
-        console.error(`Failed to grant badge "${badgeName}":`, error);
+        console.warn(`Failed to grant badge "${badgeName}":`, JSON.stringify(describeError(error)));
         return { success: false, granted: false, badgeName, icon };
       }
 
